@@ -1,0 +1,9 @@
+[component]
+name = "build-manager"
+description = "Build system management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "development"
+provides = ["build-profiles", "build-history", "parallel-jobs"]
+depends = []
+entrypoint = "sigmaos-build-manager"
