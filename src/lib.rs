@@ -107,14 +107,22 @@ impl BuildManager {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for pr in p.profiles { profiles.insert(pr.id.clone(), pr); }
+                for pr in p.profiles {
+                    profiles.insert(pr.id.clone(), pr);
+                }
                 default_profile = p.default_profile;
                 history = p.history;
                 default_parallel_jobs = p.default_parallel_jobs;
             }
         }
 
-        Ok(Self { profiles, default_profile, history, default_parallel_jobs, state_path })
+        Ok(Self {
+            profiles,
+            default_profile,
+            history,
+            default_parallel_jobs,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), BuildError> {
@@ -125,8 +133,15 @@ impl BuildManager {
             history: &'a [BuildEntry],
             default_parallel_jobs: u32,
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { profiles: self.profiles.values().collect(), default_profile: &self.default_profile, history: &self.history, default_parallel_jobs: self.default_parallel_jobs };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            profiles: self.profiles.values().collect(),
+            default_profile: &self.default_profile,
+            history: &self.history,
+            default_parallel_jobs: self.default_parallel_jobs,
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -136,7 +151,9 @@ impl BuildManager {
     }
 
     pub fn remove_profile(&mut self, id: &str) -> Result<(), BuildError> {
-        self.profiles.remove(id).ok_or_else(|| BuildError::ProfileNotFound(id.to_string()))?;
+        self.profiles
+            .remove(id)
+            .ok_or_else(|| BuildError::ProfileNotFound(id.to_string()))?;
         if self.default_profile.as_ref() == Some(&id.to_string()) {
             self.default_profile = None;
         }

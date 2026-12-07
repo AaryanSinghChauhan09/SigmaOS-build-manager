@@ -1,5 +1,5 @@
-use sigmaos_build_manager::{BuildEntry, BuildManager, BuildProfile, BuildSystem};
 use chrono::Utc;
+use sigmaos_build_manager::{BuildEntry, BuildManager, BuildProfile, BuildSystem};
 use std::path::PathBuf;
 use std::process;
 
@@ -35,7 +35,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add-profile" => {
-            if args.len() < 7 { eprintln!("Usage: {} add-profile <id> <name> <build-type> <opt> <jobs>", args[0]); process::exit(1); }
+            if args.len() < 7 {
+                eprintln!(
+                    "Usage: {} add-profile <id> <name> <build-type> <opt> <jobs>",
+                    args[0]
+                );
+                process::exit(1);
+            }
             let profile = BuildProfile {
                 id: args[2].clone(),
                 name: args[3].clone(),
@@ -50,24 +56,39 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Profile added");
         }
         "remove-profile" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-profile <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-profile <id>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_profile(&args[2])?;
             mgr.save()?;
             println!("Profile removed");
         }
         "list-profiles" => {
             for p in mgr.profiles.values() {
-                println!("{} {} - {} - jobs: {}", p.id, p.name, p.build_type, p.parallel_jobs);
+                println!(
+                    "{} {} - {} - jobs: {}",
+                    p.id, p.name, p.build_type, p.parallel_jobs
+                );
             }
         }
         "set-default" => {
-            if args.len() < 3 { eprintln!("Usage: {} set-default <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} set-default <id>", args[0]);
+                process::exit(1);
+            }
             mgr.set_default_profile(&args[2])?;
             mgr.save()?;
             println!("Default profile set");
         }
         "record-build" => {
-            if args.len() < 5 { eprintln!("Usage: {} record-build <project> <system> <profile> [success]", args[0]); process::exit(1); }
+            if args.len() < 5 {
+                eprintln!(
+                    "Usage: {} record-build <project> <system> <profile> [success]",
+                    args[0]
+                );
+                process::exit(1);
+            }
             let success = args.get(5).map(|s| s == "true").unwrap_or(true);
             mgr.record_build(BuildEntry {
                 id: format!("build-{}", Utc::now().timestamp()),
