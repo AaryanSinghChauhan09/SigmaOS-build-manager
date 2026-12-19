@@ -1,6 +1,6 @@
 ---
 name: sigmaos-build-manager-maintenance
-description: Maintain SigmaOS-build-manager (system): Build system management
+description: "Maintain SigmaOS-build-manager (system): Build system management"
 ---
 
 # SigmaOS-build-manager Maintenance & Parity Skill
