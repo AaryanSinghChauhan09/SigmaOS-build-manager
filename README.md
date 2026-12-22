@@ -25,6 +25,4 @@ sigmaos-build-manager path
 
 ## See Also
 
-- [SigmaOS-cmake](https://github.com/AaryanSinghChauhan09/SigmaOS-make)
-- [SigmaOS-make](https://github.com/AaryanSinghChauhan09/SigmaOS-make)
-- [SigmaOS-ninja](https://github.com/AaryanSinghChauhan09/SigmaOS-make)
+- [SigmaOS-make](https://github.com/AaryanSinghChauhan09/SigmaOS-make) — Models makefiles, targets, dependencies, rules, variables, pattern rules, and build execution
