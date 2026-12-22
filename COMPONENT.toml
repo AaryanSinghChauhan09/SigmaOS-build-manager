@@ -8,5 +8,9 @@ provides = ["build-profiles", "build-history", "parallel-jobs"]
 depends = []
 entrypoint = "sigmaos-build-manager"
 
+[contract]
+provides = ["sigmaos-build-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"

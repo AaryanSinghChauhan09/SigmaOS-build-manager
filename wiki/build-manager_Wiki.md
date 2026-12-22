@@ -6,7 +6,7 @@ Build system management
 
 SigmaOS-build-manager is a SigmaOS component. **Category:** development
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-build-manager`
 
 **Depends on:** (none)
 
