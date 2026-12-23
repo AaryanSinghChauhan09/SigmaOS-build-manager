@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "development"
-provides = ["build-profiles", "build-history", "parallel-jobs"]
-depends = []
 entrypoint = "sigmaos-build-manager"
 
 [contract]
-provides = ["sigmaos-build-manager"]
+provides = ["sigmaos-build-manager", "build-profiles", "build-history", "parallel-jobs"]
 depends_on = []
 
 [maturity]
